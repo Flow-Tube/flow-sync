@@ -8,7 +8,7 @@ Devices encrypt everything before it leaves them. The server stores and forwards
 
 | The server can see | The server can't see |
 |---|---|
-| How many devices are linked, and their public keys | Watch history, likes, playlists, subscriptions, notes, settings, interests |
+| How many devices are linked, and their public keys | Watch history, daily watch time, likes, playlists, subscriptions, notes, settings, interests |
 | How many objects each device writes, their padded sizes, and when | Profile names and which profiles sync |
 | When each device last connected, and which are on the live channel | Device names (they're sealed inside the roster) |
 | IP addresses, in memory only, for rate limits and bans | What is playing, or which device controls which, on the live channel |
