@@ -1,11 +1,22 @@
 # Both reach the lockfile only through Testcontainers' archiver, a dev dependency used by the
-# container test suites. Neither has a fix in the major versions archiver uses.
+# container test suites. testcontainers 12.2.3 drops archiver; take it once it passes
+# minimumReleaseAge (2026-12-17) and remove these.
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
-ignoreUntil = 2026-12-01T00:00:00Z
-reason = "glob 10 via testcontainers > archiver (dev only); no fix before glob 14"
+ignoreUntil = 2026-12-31T00:00:00Z
+reason = "glob 10 via testcontainers > archiver (dev only); testcontainers 12.2.3 drops archiver"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2026-12-31T00:00:00Z
+reason = "glob 10 via testcontainers > archiver (dev only); testcontainers 12.2.3 drops archiver"
 
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
-ignoreUntil = 2026-12-01T00:00:00Z
-reason = "minimatch 5 and 9 via testcontainers > archiver (dev only); no fix before minimatch 11"
+ignoreUntil = 2026-12-31T00:00:00Z
+reason = "minimatch 5 and 9 via testcontainers > archiver (dev only); testcontainers 12.2.3 drops archiver"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2026-12-31T00:00:00Z
+reason = "minimatch 9 via testcontainers > archiver (dev only); testcontainers 12.2.3 drops archiver"

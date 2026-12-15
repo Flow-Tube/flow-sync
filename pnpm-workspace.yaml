@@ -13,5 +13,7 @@ allowBuilds:
   workerd: false
 
 # @vercel/blob reaches zod 4.1.11 (GHSA-mrhx-c7xc-m3w5) through @vercel/cli-config; same major, fixed.
+# miniflare pins ws 8.21.0 (GHSA-37g9-w4hg-h9qr); same major, fixed.
 overrides:
   "@vercel/cli-config>zod": 4.6.7
+  "miniflare>ws": 8.23.2
