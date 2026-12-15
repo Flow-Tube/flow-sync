@@ -260,6 +260,19 @@ Group members go beyond FLOW-SYNC/1, on every transport: a `subscriptions` recor
 
 `flow_neuro_brain` SHOULD be sent at most once every 6 hours.
 
+`watch_time` goes beyond FLOW-SYNC/1 too: it carries how long each device watched and listened each day, so a device's recap can count the time spent on the others. Its records are one day of one device's recap ledger, keyed by `id`:
+
+```
+{"date":"2026-12-14","device":"Pixel 8","hlc":"<hlc>","id":"<ledger>:2026-12-14","ledger":"<ledger>","musicMs":1200000,"videoMs":5400000}
+```
+
+- `ledger` is a random UUID a device keeps with its recap ledger and carries into its backups. It is not the `did`: a device that joins again with new keys sends the same days under the same `ledger`, so they're never counted twice.
+- `date` is the device's local date, `YYYY-MM-DD`, and `id` is `ledger` and `date` joined by `:`.
+- `videoMs` and `musicMs` are the milliseconds spent watching videos and listening to music that day, integers of 0 or more.
+- `device` is the device's name when it wrote the record, to show whose time it is.
+
+A device sends only records of its own `ledger` and never changes another's. A receiver merges a record by taking the larger `videoMs` and the larger `musicMs`, and `device` from the record with the higher `hlc`, so applying a record again changes nothing. A device ignores records of its own `ledger`: its ledger already holds those days. A device that leaves `watch_history` out of what it syncs leaves `watch_time` out too.
+
 ### Profiles
 
 Each synced profile has a *link id*: the UUID of the profile that first published it. The `profiles` collection holds `{"link", "name", "hlc", "deleted"}` records, merged last-writer-wins by `hlc`.

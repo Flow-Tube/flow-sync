@@ -6,7 +6,7 @@ No system is attack-proof. FLOW-SYNC/2 aims for defence in depth, and for a comp
 
 | Asset | Description |
 |---|---|
-| User data | Watch history, interests (FlowNeuro and MusicBrain state), likes, playlists, subscriptions and groups, settings, notes, profile names |
+| User data | Watch history, daily watch time, interests (FlowNeuro and MusicBrain state), likes, playlists, subscriptions and groups, settings, notes, profile names |
 | Device keys | Each device's Ed25519 signing key and X25519 key, for one group membership |
 | Group keys | The 256-bit key of each epoch and every key derived from it |
 | Recovery key | The 256-bit recovery secret, shown once as 24 words and a QR code |
