@@ -252,7 +252,7 @@ Each batch carries the records of one collection for one link, as a header line 
 - `link` is the profile link id, or `null` for `profiles`.
 - `head` is the sender's roster head when it wrote the batch. Two batches naming different heads for the same roster `seq` reveal a fork.
 
-Batches are deltas: records changed since the device's previous batch for that collection and link, taken from the apps' change ledgers. A receiver merges them with the existing FLOW-SYNC/1 merge rules, in one local transaction per batch, and skips collections it doesn't know.
+Batches are deltas: records changed since the device's previous batch for that collection and link, taken from the apps' change ledgers. A receiver merges them with the existing FLOW-SYNC/1 merge rules, in one local transaction per batch, and skips collections it doesn't know. It also leaves out a record its merges can't read and applies the rest of the batch; only a batch whose header can't be read is a payload error, which discards its object.
 
 Clocks are hybrid logical clocks: a device persists the highest physical time of any stamp it has applied, and stamps a local edit with at least that time plus one millisecond, so an edit made after reading another device's change wins over it even when this device's clock is behind. Devices warn when their clock differs from the store's `Date` by more than 2 minutes, because last-writer-wins still follows device clocks.
 
