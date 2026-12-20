@@ -258,6 +258,10 @@ Clocks are hybrid logical clocks: a device persists the highest physical time of
 
 Group members go beyond FLOW-SYNC/1, on every transport: a `subscriptions` record carries `members`, `[{"channelId","hlc","deleted"}]` sorted by `channelId`, next to `channelIds`. Members merge like playlist items: last writer wins per channel, and removing a channel leaves a tombstone. `members` is left out when a group has none. `channelIds` stays the list of live members for apps that don't know `members`, and a record without `members` counts each of its `channelIds` as present at the record's `hlc`.
 
+Groups can nest, on every transport: a `subscriptions` record carries `parent`, `{"hlc","name"}`, where `name` is the group it is in, or `""` at the top level. `parent` has its own stamp, so an app that doesn't know it can still edit the rest of the record without moving the group: the higher `parent.hlc` wins, and on a tie the `name` that sorts last. `parent` is left out when the device doesn't know it, which changes nothing at a receiver; a device that moves a group to the top level sends `""`. It also sends `parent` for every group it creates, so an older group with the same name doesn't decide where the new one goes.
+
+The merge keeps each `parent` as it is, and a device resolves the tree when it shows it: a group whose parent doesn't exist or is deleted is at the top level, and in a loop, which two moves made apart can cause, the group whose name sorts first is. Names compare by their UTF-16 code units.
+
 `flow_neuro_brain` SHOULD be sent at most once every 6 hours.
 
 `watch_time` goes beyond FLOW-SYNC/1 too: it carries how long each device watched and listened each day, so a device's recap can count the time spent on the others. Its records are one day of one device's recap ledger, keyed by `id`:
